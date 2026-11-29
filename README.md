@@ -24,13 +24,13 @@ Run it from the repository root. It loads the configuration, opens the SQLite
 database, applies the migrations, prints a line and exits. Nothing listens on a
 port yet, so the frontend's `/api` proxy has no server behind it.
 
-Settings come from `server/config/config_<env>.yaml`, where `<env>` is the value
+Settings come from `crates/server/config/config_<env>.yaml`, where `<env>` is the value
 of `APP_ENVIRONMENT` (`dev` by default). The database location can be overridden
 with the `SQLITE_DSN` environment variable (`sqlite.dsn` in the YAML); `make run`
 defaults it to `lux.db`. `config_prd.yaml` leaves it empty on purpose, so set it
 when running with `APP_ENVIRONMENT=prd`.
 
-The SQL migrations in `server/migrations` are embedded in the server and applied
+The SQL migrations in `crates/server/migrations` are embedded in the server and applied
 at startup, so a fresh checkout needs no extra step. To apply the same files to
 the database in `SQLITE_DSN` by hand, install sqlx-cli and run:
 
@@ -67,12 +67,12 @@ make web-build
 
 ```
 .
-├── server/        Rust API server (crate lux-server)
-│   ├── config/        config_dev.yaml, config_prd.yaml
-│   ├── migrations/    SQL migrations
-│   └── src/           main.rs, config.rs, db.rs
 ├── crates/
-│   └── example/   example feature as its own crate (type, rules, SQL); not used by the server yet
+│   ├── example/   example feature crate with its own type, rules, and SQL
+│   └── server/    Rust backend (crate lux-server)
+│       ├── config/        config_dev.yaml, config_prd.yaml
+│       ├── migrations/    SQL migrations
+│       └── src/           main.rs, config.rs, db.rs
 ├── web/           React frontend (Vite)
 ├── docs/
 │   └── style.md   Rust style guide
@@ -85,7 +85,7 @@ make web-build
 ### Code style
 
 Rust code follows [docs/style.md](docs/style.md), which also maps out where things
-live in `server/src`.
+live in `crates/server/src`.
 
 ### Using this template
 
