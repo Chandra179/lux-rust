@@ -18,7 +18,7 @@ When a rule here and a tool disagree, fix the tool config or this file in the sa
 | `clippy` runs on all targets with warnings denied. | **tool** `make lint` = `cargo clippy --workspace --all-targets -- -D warnings` |
 | The lint set is declared once in `[workspace.lints]` in the root `Cargo.toml`, and each crate opts in with `[lints] workspace = true`. Add or relax a lint there, not with crate-level attributes. There is no `clippy.toml`. | **tool** clippy (above) |
 | Today's set: `unsafe_code = forbid`, `missing_debug_implementations`, `missing_docs`, clippy `all`, `mod_module_files`, `unwrap_used`, `expect_used`, `dbg_macro`, `todo` and `unimplemented` (all `warn`, so `-D warnings` makes them errors). `Cargo.toml` is the source of truth. | **tool** clippy / rustc |
-| Edition 2024 and Rust 1.99.1 are pinned: the edition and `rust-version` in `[workspace.package]`, the toolchain (with `rustfmt` and `clippy`) in `rust-toolchain.toml`. Raising either is its own PR. | **tool** rustup selects the pinned toolchain in this repo |
+| Edition 2024 and Rust 1.100.1 are pinned: the edition and `rust-version` in `[workspace.package]`, the toolchain (with `rustfmt` and `clippy`) in `rust-toolchain.toml`. Raising either is its own PR. | **tool** rustup selects the pinned toolchain in this repo |
 | Override a lint locally with `#[expect(lint, reason = "...")]`, not `#[allow]`; a stale `expect` then warns on its own. The test-code exemption in section 3 is the only crate-level `allow`. | **review** |
 | Dependency policy (advisories, licences, duplicates) is checked in CI. | **tool** `make verify` = `cargo deny check` |
 
