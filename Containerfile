@@ -14,7 +14,7 @@ RUN mkdir crates/server/src crates/example/src \
 
 # Cargo decides freshness by mtime and COPY keeps the context's (older)
 # timestamps, so touch the sources to force a rebuild over the stubs.
-COPY . .
+COPY crates/ crates/
 RUN find crates/server/src crates/example/src -type f -name '*.rs' -exec touch {} + \
     && cargo build --release --locked \
     && strip target/release/lux-server
