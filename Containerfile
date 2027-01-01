@@ -1,4 +1,4 @@
-FROM docker.io/library/rust:1.100.1-bookworm AS build
+FROM docker.io/library/rust:1.101.0-bookworm AS build
 
 WORKDIR /src
 
